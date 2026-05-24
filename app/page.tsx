@@ -19,6 +19,7 @@ export default function HomePage() {
 
   const [products, setProducts] = useState<Product[]>([]);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
 
@@ -29,11 +30,22 @@ export default function HomePage() {
         const res = await fetch("/api/products");
         const data = await res.json();
 
+        if (!res.ok) {
+          setError(data?.error || "Failed to load products");
+          return;
+        }
+
+        if (!Array.isArray(data)) {
+          setError("Unexpected response format from products API");
+          return;
+        }
+
         setProducts(data);
 
       } catch (error) {
 
         console.error(error);
+        setError("Failed to fetch products");
 
       } finally {
 
@@ -97,6 +109,14 @@ export default function HomePage() {
 
       <div className="min-h-screen flex items-center justify-center text-xl font-semibold">
         Loading products...
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen flex items-center justify-center text-xl font-semibold text-red-600">
+        {error}
       </div>
     );
   }

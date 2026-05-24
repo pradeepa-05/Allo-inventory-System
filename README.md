@@ -85,11 +85,22 @@ npm install
 
 ## 3. Configure Environment Variables
 
-Create `.env` file:
+Create a local `.env` file for development. You can copy the example file:
+
+cp .env.example .env
+
+Then set the values:
 
 DATABASE_URL="YOUR_DATABASE_URL"
 
 DIRECT_URL="YOUR_DIRECT_DATABASE_URL"
+
+For Netlify production deploys, add the same environment variables in your Netlify site settings:
+
+- `DATABASE_URL`
+- `DIRECT_URL`
+
+If Netlify does not have these values, the app will fail to build or the API routes will return a 500 error.
 
 ---
 
@@ -238,7 +249,19 @@ Frontend:
 Database:
 - Supabase PostgreSQL
 
+
 ---
+
+Output Images:
+![alt text](image.png)
+
+![alt text](image-1.png)
+
+After clicking Confirm
+![alt text](image-2.png)
+
+After Clicking Cancel
+![alt text](image-3.png)
 
 # Author
 
